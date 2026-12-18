@@ -1,0 +1,77 @@
+:root{
+  --ink:#101828; --teal:#0E7C86; --teal-dark:#0A5F67; --gold:#F2C94C;
+  --paper:#F6F7F9; --mist:#E4F0F1; --line:#D3DEE0; --muted:#48566A;
+  --head:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,svg{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .6em;color:var(--ink)}
+h1{font-size:clamp(1.9rem,6.5vw,3.2rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,4.5vw,2.1rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 12px}
+.skip:focus{left:8px;top:8px;z-index:10}
+
+.site-header{background:var(--ink);position:sticky;top:0;z-index:5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.2rem;color:#fff;text-decoration:none}
+.brand span{color:var(--gold);margin-left:.3em}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+nav a{color:#D6DEE8;text-decoration:none;font-size:.95rem;font-weight:600}
+nav a:hover{color:var(--gold)}
+
+.hero{padding:36px 0 44px;background:linear-gradient(#fff,var(--paper))}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.lead{font-size:1.15rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:2px solid var(--teal);padding:12px 22px;border-radius:8px;font:600 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+.btn.ghost:hover{background:var(--mist)}
+
+.section{padding:48px 0}
+.section.alt{background:var(--mist)}
+.intro{color:var(--muted);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:24px}
+.intro + .grid{margin-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.tag{font-size:.9rem;font-weight:600;color:var(--teal-dark);margin-bottom:.5em}
+
+.steps{counter-reset:s;list-style:none;margin:24px 0 0;padding:0;display:grid;gap:18px}
+.steps li{counter-increment:s;position:relative;padding-left:52px;max-width:62ch}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:700 1rem var(--head)}
+
+.contact{display:grid;grid-template-columns:1fr;gap:32px}
+address{font-style:normal;font-weight:600;margin-bottom:12px}
+.hours{color:var(--muted)}
+.enquiry{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.enquiry label{display:block;font-weight:600;margin-bottom:6px}
+.enquiry input,.enquiry textarea{width:100%;padding:12px;border:1px solid #9FB0B4;border-radius:8px;font:1rem var(--body);margin-bottom:16px;background:#fff;color:var(--ink)}
+.enquiry textarea{resize:vertical}
+.msg{margin:12px 0 0;min-height:1.4em;color:var(--teal-dark);font-weight:600}
+
+.site-footer{background:var(--ink);color:#C3CDD9;padding:24px 0;font-size:.95rem}
+.site-footer p{margin:0 0 4px;max-width:none}
+
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr 1fr;gap:24px 40px}
+}
+@media (min-width:900px){
+  .wrap{padding:0 32px}
+  nav{gap:6px 28px}
+  .hero{padding:80px 0}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  .section{padding:84px 0}
+  .contact{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .site-footer .wrap{display:flex;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
